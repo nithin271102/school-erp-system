@@ -6,41 +6,52 @@ function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
-  const login = () => {
+  const login = async () => {
 
-    axios.post(
-      `${process.env.REACT_APP_API_URL}/admin-login`,
-      {
-        username,
-        password
-      }
-    )
-    .then((res) => {
+    try {
 
-      if(res.data.success){
+      const res = await axios.post(
+        `${process.env.REACT_APP_API_URL}/api/admin-login`,
+        {
+          username,
+          password
+        }
+      );
+
+      if (res.data.success) {
 
         localStorage.setItem(
           'isLoggedIn',
           'true'
         );
 
+        alert('Login Successful');
+
         window.location.href = '/';
 
       } else {
 
-        alert(res.data.message);
+        alert(
+          res.data.message || 'Invalid Credentials'
+        );
 
       }
 
-    })
-    .catch((err) => {
-      console.log(err);
-    });
+    } catch (err) {
+
+      console.error(err);
+
+      if (err.response) {
+        alert(`Error: ${err.response.status}`);
+      } else {
+        alert('Unable to connect to server');
+      }
+
+    }
 
   };
 
   return (
-
     <div
       className="container d-flex justify-content-center align-items-center"
       style={{ height: '100vh' }}
@@ -88,7 +99,6 @@ function Login() {
       </div>
 
     </div>
-
   );
 }
 
