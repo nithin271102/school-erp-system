@@ -1,11 +1,12 @@
 const mysql = require('mysql2');
+require('dotenv').config();
 
 const db = mysql.createConnection({
-  host: 'mysql-34c7594a-nenavathnithinnaik271102-cff2.d.aivencloud.com',
-  user: 'avnadmin',
-  password: 'AVNS_9j4Q-K22hxk26amVJVz',
-  database: 'defaultdb',
-  port: 15931,
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  port: process.env.DB_PORT,
   ssl: {
     rejectUnauthorized: false
   }
@@ -13,9 +14,9 @@ const db = mysql.createConnection({
 
 db.connect((err) => {
   if (err) {
-    console.log(err);
+    console.error('Database Connection Error:', err);
   } else {
-    console.log('Aiven Database Connected');
+    console.log('✅ Aiven Database Connected Successfully');
   }
 });
 
